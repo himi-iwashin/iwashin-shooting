@@ -168,3 +168,23 @@ window.addEventListener('pageshow',()=>{if(!document.hidden)resumeGameAudio()});
 
 <style>.iwashin-main-link{position:static!important;inset:auto!important;z-index:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 24px);min-height:42px;margin:8px 12px 12px max(12px,env(safe-area-inset-left));padding:8px 16px;border:2px solid #d6e8e8;border-radius:999px;background:#fff;color:#0b475d;text-decoration:none;font-weight:900;box-shadow:0 5px 15px #06374a18;box-sizing:border-box}</style>
 <script>(()=>{const root=document.querySelector('#app')||document.querySelector('main')||document.querySelector('[data-app]');if(!root)return;let a=document.querySelector('.iwashin-main-link');if(!a){a=document.createElement('a');a.className='iwashin-main-link';a.href='https://himi-iwashin.github.io/iwashin-main/';a.innerHTML='<span aria-hidden="true">🐟</span><span>メインへ</span>'}if(root.parentNode)root.parentNode.insertBefore(a,root)})();</script>
+
+<style id="mobile-modal-scroll-fix">
+/* Keep game gestures on the canvas while allowing native vertical scrolling in menus. */
+html,body{touch-action:auto}
+#game{touch-action:auto}
+canvas{touch-action:none}
+.overlay{padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px);overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.panel{max-height:min(78dvh,680px);overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+@media(max-width:520px){
+ #game{height:calc(100dvh - 64px);max-height:calc(100dvh - 64px)}
+ .overlay{padding:10px}
+ .panel{width:min(100%,360px);max-height:min(76dvh,620px);padding:15px 14px 16px;border-radius:22px}
+ .panel .mascot{margin:0 0 3px;font-size:52px}
+ .panel .mascot img{width:76px;height:78px}
+ .panel h1{font-size:22px;line-height:1.25;margin:5px 0 6px}
+ .panel .lead{font-size:13px;line-height:1.6;margin:0 0 10px}
+ .panel .how{font-size:11px;line-height:1.6;padding:8px 9px;margin:0 0 12px}
+ .panel .btn{padding:11px 20px;font-size:15px}
+}
+</style>
